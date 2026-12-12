@@ -10,9 +10,9 @@ class ChatBot
 {
 private:
     // data handles (not owned)
-    GraphNode *_currentNode;
-    GraphNode *_rootNode;
-    ChatLogic *_chatLogic;
+    GraphNode *_currentNode = nullptr;
+    GraphNode *_rootNode = nullptr;
+    ChatLogic *_chatLogic = nullptr;
 
     // proprietary functions
     int ComputeLevenshteinDistance(std::string s1, std::string s2);
@@ -23,12 +23,11 @@ public:
     ChatBot(std::string filename); // constructor (filename is ignored in CLI)
     ~ChatBot();
 
-    // TODO the following:
-        // TODO: add copy constructor
-        // TODO: add copy assignment operator
-        // TODO: add move constructor
-        // TODO: add move assignment operator
-    // END OF TODO
+    ChatBot (const ChatBot& chat);
+    ChatBot& operator=(const ChatBot& chat);
+    ChatBot (ChatBot&& chat);
+    ChatBot& operator=(ChatBot&& chat);
+    
 
     // getters / setters
     void SetCurrentNode(GraphNode *node);
